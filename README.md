@@ -1,14 +1,65 @@
-# Electro Goods
+<div align="center">
 
-Android marketplace app for second-hand electronics (Java, Firebase Realtime Database, Storage, Auth, Google Maps/Places).
+<img src="docs/screenshots/banner.png" alt="Electro Goods" width="100%">
 
-## Requirements
+### A marketplace app for second-hand electronics
 
-- Android Studio (latest stable) with JDK 17+
-- Android SDK 36
-- A Firebase project and a Google Maps Platform API key
+Sell your old phone, fridge or printer in a few steps, or browse ads by category,<br>
+price and location and contact the seller on WhatsApp. Built for Android with Java and Firebase.
 
-## Setup
+![Android](https://img.shields.io/badge/Android-minSdk_23_·_targetSdk_36-3DDC84?style=flat-square&logo=android&logoColor=white)
+![Java](https://img.shields.io/badge/Java-17-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
+![Gradle](https://img.shields.io/badge/Gradle_(Kotlin_DSL)-02303A?style=flat-square&logo=gradle&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-Auth_·_Realtime_DB_·_Storage-FFCA28?style=flat-square&logo=firebase&logoColor=black)
+![Google Maps](https://img.shields.io/badge/Google_Maps_%26_Places-4285F4?style=flat-square&logo=googlemaps&logoColor=white)
+![Material](https://img.shields.io/badge/Material_Components-757575?style=flat-square&logo=materialdesign&logoColor=white)
+
+</div>
+
+---
+
+## ✨ Features
+
+| | |
+| --- | --- |
+| 🔐 **Sign in** | Phone number with an SMS verification code, or a Google account (Firebase Auth) |
+| 🏠 **Home & explore** | Latest ads from Firebase Realtime Database in a `RecyclerView`, with images loaded by Glide |
+| 🗂️ **Categories** | **Gadget**, **Household** and **Office**, each with its own sub-categories |
+| 🔎 **Filter** | Price range with a range seek bar, and location search |
+| 📄 **Ad details** | Photo, price, description and seller; tap to chat with the seller on WhatsApp |
+| 📤 **Sell in steps** | Category → brand, title, description → photo → price → location → seller name and phone → preview and post |
+| ✏️ **My ads** | Review and edit the ads you posted |
+| 🔔 **More** | Notifications, account and settings screens, and a bottom navigation bar |
+
+## 🧭 Selling an item
+
+```mermaid
+flowchart LR
+    S1["Choose category<br/>Sell2"] --> S2["Brand, title,<br/>description"]
+    S2 --> S3["Upload photo<br/>Selling3 → Storage"]
+    S3 --> S4["Set price<br/>Selling4"]
+    S4 --> S5["Pick location<br/>Selling5"]
+    S5 --> S6["Name & phone<br/>Selling6"]
+    S6 --> S7["Preview & post<br/>Selling7 → Realtime DB"]
+```
+
+Each ad is stored under `Iklan/{id}` with `category`, `pilihan`, `merk`, `title`, `describe`, `price`, `name`, `phone`, `location`, `imageurl` and the owner's `userId`.
+
+## 🏗️ Architecture
+
+```mermaid
+flowchart TB
+    APP["Electro Goods<br/>Activities · Fragments · ViewModels"]
+    APP -->|"Phone / Google sign-in"| AUTH["Firebase Auth"]
+    APP -->|"ads: Iklan/{id}"| RTDB[("Realtime Database")]
+    APP -->|"photos: uploads/"| ST[("Cloud Storage")]
+    APP -->|"location search"| MAPS["Google Maps & Places"]
+    APP -->|"chat with seller"| WA["WhatsApp"]
+```
+
+## 🚀 Getting started
+
+Requirements: Android Studio (latest stable) with JDK 17+, Android SDK 36, a Firebase project and a Google Maps Platform API key.
 
 1. Download `google-services.json` from the Firebase console and place it in `app/`. It is git-ignored.
 2. Add your Maps/Places key to `local.properties` (git-ignored):
@@ -30,24 +81,56 @@ Android marketplace app for second-hand electronics (Java, Firebase Realtime Dat
    ./gradlew assembleDebug
    ```
 
-## Project structure
+The `androidTest` folder holds Espresso tests for registration, phone login, explore, ad details, location and the selling steps:
 
-```
-app/                       Android application module
-  build.gradle.kts
-  src/main/java/...        Activities, fragments, adapters
-  src/main/res/...         Layouts, drawables, values
-gradle/libs.versions.toml  Version catalog (all dependency versions)
-build.gradle.kts           Root build script
-settings.gradle.kts        Repositories and modules
-database.rules.json        Realtime Database rules
-storage.rules              Cloud Storage rules
+```sh
+./gradlew connectedDebugAndroidTest
 ```
 
-## Security notes
+## 🔒 Security
 
 - No API keys in source: the Maps key is injected from `local.properties` via a manifest placeholder.
 - Only the launcher activity is exported; backups and device transfer of app data are disabled.
 - Database rules require sign-in, and only the owner (`userId`) can edit or delete an ad.
 - Storage rules allow only signed-in uploads of images up to 5 MB.
 - Release builds are minified and resource-shrunk.
+
+<details>
+<summary><b>Realtime Database rules</b></summary>
+
+```json
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "Iklan": {
+      ".read": "auth != null",
+      ".indexOn": ["category", "userId"],
+      "$iklanId": {
+        ".write": "auth != null && (!data.exists() || data.child('userId').val() === auth.uid) && (!newData.exists() || newData.child('userId').val() === auth.uid)",
+        ".validate": "!newData.exists() || newData.hasChildren(['userId'])"
+      }
+    }
+  }
+}
+```
+
+</details>
+
+## 📁 Project structure
+
+```
+app/                       Android application module
+  build.gradle.kts
+  src/main/java/...        Activities, fragments, adapters
+    ui/home, ui/kategori   home feed and category screens
+    ui/sell, Sell2…Selling7  the selling steps
+    ui/ads, ui/chat, ui/account
+  src/main/res/...         Layouts, drawables, values
+  src/androidTest/...      Espresso tests
+gradle/libs.versions.toml  Version catalog (all dependency versions)
+build.gradle.kts           Root build script
+settings.gradle.kts        Repositories and modules
+database.rules.json        Realtime Database rules
+storage.rules              Cloud Storage rules
+```
