@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+
+
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="false"
+        android:usesCleartextTraffic="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+
+        <activity
+            android:exported="false"
+            android:name=".ui.kategori.DaftarIklanKategori"
+            android:theme="@style/CustomThemeToolbar">
+<!--            <meta-data-->
+<!--                android:name="android.support.PARENT_ACTIVITY"-->
+<!--                android:value=".DetailIklan" />-->
+        </activity>
+        <activity
+            android:exported="false" android:name=".ui.kategori.GadgetSell">
+
+        </activity>
+        <activity
+            android:exported="false" android:name=".ui.kategori.OfficeSell">
+
+        </activity>
+        <activity
+            android:exported="false" android:name=".ui.kategori.HouseSell">
+
+        </activity>
+        <activity
+            android:exported="false"
+            android:name=".ui.kategori.Household"
+            android:label="HOUSEHOLD" />
+        <activity
+            android:exported="false"
+            android:name=".ui.kategori.Office"
+            android:label="OFFICE" />
+        <activity
+            android:exported="false"
+            android:name=".ui.kategori.Gadget"
+            android:label="GADGET" />
+
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="${MAPS_API_KEY}" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:exported="false"
+            android:name=".Categories"
+            android:label="@string/title_activity_categories"></activity>
+        <activity
+            android:exported="false"
+            android:name=".Explore"
+            android:label="@string/title_activity_explore"
+            android:theme="@style/CustomTheme" />
+        <activity
+            android:exported="false"
+            android:name=".Location"
+            android:label="LOCATION" />
+        <activity
+            android:exported="false"
+            android:name=".DaftarIklan">
+        </activity>
+        <activity
+            android:exported="false"
+            android:name=".DaftarIklan3">
+        </activity>
+        <activity
+            android:exported="false"
+            android:name=".DetailIklan" />
+        <activity
+            android:exported="false"
+            android:name=".DetailIlkan1"
+            android:label="@string/title_activity_detail_ilkan1" />
+        <activity
+            android:exported="false"
+            android:name=".Filter"
+            android:label="@string/activity_title_filter" />
+        <activity
+            android:exported="false"
+            android:name=".Notifications"
+            android:label="NOTIFICATIONS"
+            android:parentActivityName=".Explore">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".Explore" />
+        </activity>
+        <activity
+            android:exported="false"
+            android:name=".Selling7"
+            android:label="" />
+        <activity
+            android:exported="false"
+            android:name=".Selling6"
+            android:label="REVIEW YOUR DETAILS" />
+        <activity
+            android:exported="false"
+            android:name=".Selling5"
+            android:label="CONFIRM YOUR LOCATION">
+
+        </activity>
+        <activity
+            android:exported="false"
+            android:name=".Selling4"
+            android:label="SET A PRICE" />
+        <activity
+            android:exported="false"
+            android:name=".Selling3"
+            android:label="UPLOAD YOUR PHOTOS" />
+        <activity
+            android:exported="false"
+            android:name=".Sell2"
+            android:label="INCLUDE SOME DETAILS" />
+        <activity
+            android:exported="false" android:name=".Login" />
+        <activity
+            android:exported="false" android:name=".loginwphone2" />
+        <activity
+            android:exported="false" android:name=".loginwphone" />
+        <activity
+            android:exported="false" android:name=".sellmyads" />
+        <activity
+            android:exported="false" android:name=".Myadsedit1" />
+        <activity
+            android:exported="false" android:name=".myadsedit2" />
+        <activity
+            android:exported="false" android:name=".myadsedit3" />
+        <activity
+            android:exported="false" android:name=".Chat" />
+        <activity
+            android:exported="false" android:name=".Settings4" />
+
+        <activity
+            android:exported="false" android:name=".loginwgoogle">
+        </activity>
+
+    </application>
+
+</manifest>
