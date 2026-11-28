@@ -1,0 +1,18 @@
+# Gradle / build
+.gradle/
+build/
+/captures
+.externalNativeBuild
+.cxx
+.kotlin/
+
+# IDE
+*.iml
+.idea/
+.DS_Store
+
+# Secrets: keep keys and Firebase config out of version control
+/local.properties
+app/google-services.json
+*.jks
+*.keystore
