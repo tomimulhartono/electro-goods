@@ -92,30 +92,12 @@ The `androidTest` folder holds Espresso tests for registration, phone login, exp
 - No API keys in source: the Maps key is injected from `local.properties` via a manifest placeholder.
 - Only the launcher activity is exported; backups and device transfer of app data are disabled.
 - Database rules require sign-in, and only the owner (`userId`) can edit or delete an ad.
+- Every ad field is type- and length-checked, unknown fields are rejected, and `imageurl` must point to Firebase Storage over HTTPS.
 - Storage rules allow only signed-in uploads of images up to 5 MB.
 - Release builds are minified and resource-shrunk.
+- The rules are tested against the Firebase Emulator (`cd firebase-tests && npm ci && npm test`, needs Java 21), and CI runs the same tests on every change.
 
-<details>
-<summary><b>Realtime Database rules</b></summary>
-
-```json
-{
-  "rules": {
-    ".read": false,
-    ".write": false,
-    "Iklan": {
-      ".read": "auth != null",
-      ".indexOn": ["category", "userId"],
-      "$iklanId": {
-        ".write": "auth != null && (!data.exists() || data.child('userId').val() === auth.uid) && (!newData.exists() || newData.child('userId').val() === auth.uid)",
-        ".validate": "!newData.exists() || newData.hasChildren(['userId'])"
-      }
-    }
-  }
-}
-```
-
-</details>
+The rules live in [`database.rules.json`](database.rules.json) and [`storage.rules`](storage.rules), and the tests in [`firebase-tests/rules.test.js`](firebase-tests/rules.test.js).
 
 ## 📁 Project structure
 
@@ -133,4 +115,5 @@ build.gradle.kts           Root build script
 settings.gradle.kts        Repositories and modules
 database.rules.json        Realtime Database rules
 storage.rules              Cloud Storage rules
+firebase-tests/            Emulator tests for both rule sets
 ```
